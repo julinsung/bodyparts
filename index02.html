@@ -1,0 +1,147 @@
+<html>
+<HEAD>
+<!-- Original:  Randy Bennett (rbennett@thezone.net) -->
+<!-- Web Site:  http://home.thezone.net/~rbennett/sitemap.htm -->
+
+<!-- This script and many more are available free online at -->
+<!-- The JavaScript Source!! http://javascript.internet.com -->
+
+<!-- Begin
+N = (document.all) ? 0 : 1;
+var ob;
+function MD(e) {
+if (N) {
+ob = document.layers[e.target.name];
+X=e.x;
+Y=e.y;
+return false;
+}
+else {
+ob = event.srcElement.parentElement.style;
+X=event.offsetX;
+Y=event.offsetY;
+   }
+}
+function MM(e) {
+if (ob) {
+if (N) {
+ob.moveTo((e.pageX-X), (e.pageY-Y));
+}
+else {
+ob.pixelLeft = event.clientX-X + document.body.scrollLeft;
+ob.pixelTop = event.clientY-Y + document.body.scrollTop;
+return false;
+      }
+   }
+}
+function MU() {
+ob = null;
+}
+
+if (N) {
+document.captureEvents(Event.MOUSEDOWN | Event.MOUSEMOVE | Event.MOUSEUP);
+}
+document.onmousedown = MD;
+document.onmousemove = MM;
+document.onmouseup = MU;
+//  End -->
+
+
+</HEAD>
+
+
+
+<body>
+<h1 style="font-family:Impact,sans-serif;font-size:2em;text-align:center;color:#d32f2f;margin-top:24px;margin-bottom:16px;">Super Sale! Anything you can fit in the suitcase is yours for free!</h1>
+
+
+
+<div class="part" style="position:absolute;left:108px;top:50px;">
+<img src="img/head.png" >
+</div>
+
+<div class="part" style="position:absolute;left:94px;top:137px;">
+<img src="img/chest.png">
+</div>
+
+<div class="part" style="position:absolute;left:91px;top:216px;">
+<img src="img/belly.png">
+</div>
+
+<div class="part" style="position:absolute;left:64px;top:140px;">
+<img src="img/left arm01.png">
+</div>
+
+<div class="part" style="position:absolute;left:57px;top:232px;">
+<img src="img/left arm02.png">
+</div>
+
+<div class="part" style="position:absolute;left:50px;top:337px;">
+<img src="img/left hand.png">
+</div>
+
+<div class="part" style="position:absolute;left:84px;top:287px;">
+<img src="img/left leg01.png">
+</div>
+
+<div class="part" style="position:absolute;left:100px;top:437px;">
+<img src="img/left leg02.png">
+</div>
+
+<div class="part" style="position:absolute;left:71px;top:564px;">
+<img src="img/left foot.png">
+</div>
+
+<div class="part" style="position:absolute;left:175px;top:140px;">
+<img src="img/right arm01.png">
+</div>
+
+<div class="part" style="position:absolute;left:197px;top:232px;">
+<img src="img/right arm02.png">
+</div>
+
+<div class="part" style="position:absolute;left:203px;top:337px;">
+<img src="img/right hand.png">
+</div>
+<div class="part" style="position:absolute;left:400px;top:150px;z-index:-10;">
+       <img src="img/travelling case.png">
+</div>
+<div class="part" style="position:absolute;left:145px;top:287px;">
+<img src="img/right leg01.png">
+</div>
+
+<div class="part" style="position:absolute;left:144px;top:437px;">
+<img src="img/right leg02.png">
+</div>
+
+<div class="part" style="position:absolute;left:145px;top:564px;">
+<img src="img/right foot.png">
+</div>
+<script>
+// 拖曳功能 for .part
+let zCounter = 1;
+document.querySelectorAll('.part').forEach(function(el) {
+   let offsetX, offsetY, dragging = false;
+   el.addEventListener('mousedown', function(e) {
+      dragging = true;
+      offsetX = e.clientX - el.offsetLeft;
+      offsetY = e.clientY - el.offsetTop;
+      el.style.cursor = 'grabbing';
+      zCounter++;
+      el.style.zIndex = zCounter;
+   });
+   document.addEventListener('mousemove', function(e) {
+      if (dragging) {
+         el.style.left = (e.clientX - offsetX) + 'px';
+         el.style.top = (e.clientY - offsetY) + 'px';
+      }
+   });
+   document.addEventListener('mouseup', function() {
+      dragging = false;
+      el.style.cursor = 'grab';
+   });
+});
+</script>
+
+</body>
+</html>
